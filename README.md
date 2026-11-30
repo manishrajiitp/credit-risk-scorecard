@@ -69,4 +69,4 @@ The cost curve is nearly flat around the minimum, so small changes in library ve
 
 
 ---
-*Initial code written with AI assistance; education-code cleanup and age-gap analysis by me*
+*Initial code written with AI assistance*
