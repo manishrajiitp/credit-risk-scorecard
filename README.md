@@ -33,24 +33,29 @@ Held-out test set of 6,000 customers (about 22% defaulted).
 | Model | Test ROC-AUC | Test PR-AUC | Brier |
 |---|---|---|---|
 | Logistic regression | 0.755 | 0.518 | 0.139 |
-| Gradient boosting (chosen) | 0.789 | 0.577 | 0.132 |
+| Gradient boosting (chosen) | 0.788 | 0.575 | 0.132 |
 
-At the chosen threshold of 0.17:
+At the chosen threshold of 0.14:
 
 | Measure | Value |
 |---|---|
-| Approval rate | 57.4% |
-| Defaulters caught | 74.2% |
-| Cost per applicant | 0.548 |
+| Approval rate | 46.4% |
+| Defaulters caught | 82.2% |
+| Cost per applicant | 0.551 |
 | Cost if everyone is approved | 1.106 |
 | Cost if everyone is rejected | 0.779 |
 
-The trade-off is large: about 43% of applicants are rejected, and most of them would not have defaulted.
+The trade-off is large: about 54% of applicants are rejected, and most of them would not have defaulted.
+
+The cost curve is nearly flat around the minimum, so small changes in library versions can move the chosen threshold.
+
+![App](docs/app.png)
 
 **Fairness findings**
-- Sex: approval 58.3% female, 55.9% male. Good applicants rejected: 32.8% female, 35.1% male.
-- Age: good applicants aged 25 or under are rejected 47.3% of the time, against 30.8% for ages 26-35.
-- The age gap needs investigation before any real use. Age is not a model input, so other features may act as proxies.
+- Sex: approval 48.6% female, 43.0% male. Good applicants rejected: 43.5% female, 48.8% male.
+- Age: good applicants aged 25 or under are rejected 62.2% of the time, against 41.1% for ages 26-35.
+- Defaulters caught is similar for both sexes (81.7% female, 82.8% male), but higher for ages 25 or under (88.0%).
+- These gaps, especially for age, need investigation before any real use. Sex and age are not model inputs, so other features may act as proxies.
 
 ![SHAP summary](docs/shap_summary.png)
 
@@ -61,3 +66,7 @@ The trade-off is large: about 43% of applicants are rejected, and most of them w
 - Leaving out sex and age does not guarantee fair outcomes; other features can act as proxies.
 - SHAP shows what the model used, not what causes default.
 - `EDUCATION` has rare or unclear codes that can move a score a lot; they should be checked and grouped.
+
+
+---
+*Initial code written with AI assistance; education-code cleanup and age-gap analysis by me*
