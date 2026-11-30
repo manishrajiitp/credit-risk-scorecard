@@ -1,0 +1,7 @@
+__pycache__/
+.env
+.venv/
+data/*.xls
+data/*.zip
+data/*.csv
+artifacts/
